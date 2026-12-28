@@ -1,10 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    // Allow YouTube video thumbnails to be used as posters.
-    remotePatterns: [new URL("https://img.youtube.com/vi/**")],
-  },
+  // WebP only: AVIF is a little smaller but takes seconds to encode on the first
+  // visit, which leaves photographs blank for whoever arrives first.
+  images: { formats: ["image/webp"] },
 };
 
 export default nextConfig;

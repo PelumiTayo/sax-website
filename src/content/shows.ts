@@ -1,49 +1,43 @@
 /**
- * Live performances. Add a show once, and the landing-page "Live dates"
- * section automatically sorts it into Upcoming (date today or later) or Past,
- * and moves it over as the date passes.
- *
- * ▸ `date` must be ISO "YYYY-MM-DD".
- * ▸ `ticketUrl` is optional, add it to show a "Tickets & details" link.
- *
- * Real events only, never invent dates or venues.
- *
- * Example:
- *   {
- *     date: "2026-11-14",
- *     title: "Afrobeats Night",
- *     venue: "The Crocodile",
- *     city: "Seattle, WA",
- *     ticketUrl: "https://...",
- *   },
+ * Live dates. Add a show once: it lists as upcoming until its date passes,
+ * then moves to the archive. Real events only.
  */
-
 export type Show = {
-  date: string; // ISO "YYYY-MM-DD"
+  date: string; // "YYYY-MM-DD"
   title: string;
-  venue: string;
+  venue?: string;
   city: string;
   ticketUrl?: string;
+  poster?: { src: string; alt: string; width: number; height: number };
 };
 
 export const shows: Show[] = [
+  { date: "2026-11-14", title: "AfroLiveJamsSessions", city: "Seattle, WA" },
   {
+    // The poster prints 2 October; the previous site listed 4 October. Past
+    // shows display month and year only, so confirm the day if that changes.
     date: "2026-10-04",
-    title: "Music + Comedy",
-    venue: "DaGrooveEnt",
+    title: "Music & Comedy 2.0",
+    venue: "Kingsway Kourt",
     city: "Niles, IL",
-  },
-  {
-    date: "2026-11-14",
-    title: "AfroLiveJamsSessions",
-    venue: "",
-    city: "Seattle, WA",
+    poster: {
+      src: "/photos/poster-music-comedy.jpg",
+      alt: "Poster for Music & Comedy 2.0 at Kingsway Kourt, billed as Pelumi Sax",
+      width: 1283,
+      height: 1851,
+    },
   },
   {
     date: "2026-09-26",
-    title: "Choma Fest",
-    venue: "",
+    title: "Choma Festival",
+    venue: "Magnuson Park Amphitheater, with Afro Live Sessions",
     city: "Seattle, WA",
+    poster: {
+      src: "/photos/poster-choma.jpg",
+      alt: "Poster for Choma Festival 2026 with Afro Live Sessions as guest star",
+      width: 1284,
+      height: 2282,
+    },
   },
   {
     date: "2026-09-11",

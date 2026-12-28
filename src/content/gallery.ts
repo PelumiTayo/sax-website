@@ -1,158 +1,24 @@
 /**
- * Photography gallery.
- *
- * ▸ `src` is a path in /public (e.g. "/gallery/portrait-1.jpg"). While empty,
- *   a labeled placeholder describes the ideal shot.
- * ▸ `orientation` drives the editorial layout, mix portrait & landscape for
- *   the staggered look to sing.
- * ▸ `feature: true` gives an image extra size in the masonry-style grid.
+ * Photographs, in wall order. `span` sets the desktop column span out of 12
+ * and `start` its first column; `wide` makes it full-width on phones.
  */
-
-export type Orientation = "portrait" | "landscape" | "square";
-
 export type Photo = {
-  id: string;
-  src?: string;
-  alt: string; // meaningful alt text once the real photo is in
-  note: string; // description of the shot to collect (shown while empty)
-  orientation: Orientation;
-  feature?: boolean;
+  src: string;
+  /** Which part of the picture to keep when the tile crops it. */
+  focus?: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  span: string;
+  wide?: boolean;
 };
 
-const ALT = "Pelumi Tayo Orisadare, LumiTunes";
-
-export const gallery: Photo[] = [
-  {
-    id: "g1",
-    src: "/gallery/Hero.JPEG",
-    alt: ALT,
-    note: "Portrait.",
-    orientation: "portrait",
-  },
-  {
-    id: "g2",
-    src: "/gallery/IMG_0498.jpg",
-    alt: ALT,
-    note: "Performance.",
-    orientation: "landscape",
-  },
-  {
-    id: "g3",
-    src: "/gallery/944A15D8-7496-40CC-833B-EA8B895AFFCD.JPEG",
-    alt: ALT,
-    note: "Square frame.",
-    orientation: "square",
-  },
-  {
-    id: "g4",
-    src: "/gallery/IMG_0032.JPEG",
-    alt: ALT,
-    note: "Wide shot.",
-    orientation: "landscape",
-  },
-  {
-    id: "g5",
-    src: "/gallery/moment.png",
-    alt: ALT,
-    note: "Candid.",
-    orientation: "portrait",
-  },
-  {
-    id: "g6",
-    src: "/gallery/IMG_0101.jpg",
-    alt: ALT,
-    note: "Performance.",
-    orientation: "landscape",
-  },
-  {
-    id: "g7",
-    src: "/gallery/IMG_0283.jpg",
-    alt: ALT,
-    note: "Performance.",
-    orientation: "landscape",
-  },
-  {
-    id: "g8",
-    src: "/gallery/hero.jpg",
-    alt: ALT,
-    note: "Performance.",
-    orientation: "landscape",
-  },
-  {
-    id: "g9",
-    src: "/gallery/IMG_5398.jpeg",
-    alt: ALT,
-    note: "Portrait.",
-    orientation: "portrait",
-  },
-  {
-    id: "g10",
-    src: "/gallery/IMG_0420.jpg",
-    alt: ALT,
-    note: "Performance.",
-    orientation: "landscape",
-  },
-  {
-    id: "g11",
-    src: "/gallery/IMG_0463.jpg",
-    alt: ALT,
-    note: "Performance.",
-    orientation: "landscape",
-  },
-  {
-    id: "g12",
-    src: "/gallery/moment-2.png",
-    alt: ALT,
-    note: "Candid.",
-    orientation: "portrait",
-  },
-  {
-    id: "g13",
-    src: "/gallery/IMG_1633.jpg",
-    alt: ALT,
-    note: "Performance.",
-    orientation: "landscape",
-  },
-  {
-    id: "g14",
-    src: "/gallery/IMG_3381.jpg",
-    alt: ALT,
-    note: "Performance.",
-    orientation: "landscape",
-  },
-  {
-    id: "g15",
-    src: "/gallery/A7A84F34-81FD-4145-BFDD-CE79E325C570_1_105_c.jpeg",
-    alt: ALT,
-    note: "Portrait.",
-    orientation: "portrait",
-  },
-  {
-    id: "g16",
-    src: "/gallery/AfroRave-309.jpeg",
-    alt: ALT,
-    note: "Portrait.",
-    orientation: "portrait",
-  },
-  {
-    id: "g17",
-    src: "/gallery/IMG_5136.jpg",
-    alt: ALT,
-    note: "Portrait.",
-    orientation: "portrait",
-  },
-  {
-    id: "g18",
-    src: "/gallery/IMG_5586.PNG",
-    alt: ALT,
-    note: "Portrait.",
-    orientation: "portrait",
-  },
-  {
-    id: "g19",
-    src: "/gallery/Copy of AfroRave-156.jpeg",
-    alt: ALT,
-    note: "Portrait.",
-    orientation: "portrait",
-  },
+export const photos: Photo[] = [
+  { src: "/photos/afrorave-crowd.jpg", alt: "Black and white photograph of Pelumi playing saxophone in the middle of a dancing crowd", caption: "AfroRave", width: 2400, height: 1600, span: "col-span-2 aspect-[3/2] lg:col-span-8 lg:aspect-[16/10]", wide: true },
+  { src: "/photos/white-shirt.jpg", alt: "Pelumi playing alto saxophone in a white shirt and black tie, lit in warm gold", caption: "Live", width: 1440, height: 1440, span: "max-lg:aspect-[3/4] lg:col-span-4", focus: "45% 50%" },
+  { src: "/photos/rooftop.jpg", alt: "Pelumi playing saxophone on a rooftop at dusk with the city behind", caption: "Rooftop set", width: 908, height: 1544, span: "aspect-[3/4] lg:col-span-4", focus: "50% 75%" },
+  { src: "/photos/duo-guitar.jpg", alt: "Pelumi with a saxophone standing beside a seated guitarist in a glass-walled room at night", caption: "Duo with guitar", width: 1800, height: 1920, span: "aspect-[3/4] lg:col-span-4" },
+  { src: "/photos/afrorave-profile.jpg", alt: "Pelumi in profile playing a black saxophone under violet light", caption: "AfroRave", width: 1366, height: 2048, span: "aspect-[3/4] lg:col-span-4", focus: "50% 20%" },
+  { src: "/photos/afrorave-floor.jpg", alt: "Pelumi lying back on stage playing saxophone beside another performer, seen from above the crowd", caption: "AfroRave", width: 2400, height: 1600, span: "col-span-2 aspect-[3/2] lg:col-span-12 lg:aspect-[2/1]", wide: true },
 ];

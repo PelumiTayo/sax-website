@@ -1,30 +1,21 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/Container";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { PhotoGallery } from "@/components/media/PhotoGallery";
-import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { gallery } from "@/content/gallery";
-import { site } from "@/content/site";
+import { GalleryWall } from "@/components/GalleryWall";
+import { Swell } from "@/components/Swell";
+import { photos } from "@/content/gallery";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: `Photography of ${site.artistName}, performances, portraits, rehearsals and events.`,
+  description: "Photographs of Lumi Tunes on stage.",
+  alternates: { canonical: "/gallery" },
 };
 
-export default function GalleryPage() {
+export default function Gallery() {
   return (
     <>
-      <PageHeader
-        eyebrow="Gallery"
-        title="In frame"
-        lead="Performances, portraits and moments in between."
-      />
-      <section className="py-20 sm:py-28">
-        <Container width="wide">
-          <PhotoGallery photos={gallery} />
-        </Container>
+      <section className="page-x bg-black pt-24 pb-16 lg:pt-28 lg:pb-24">
+        <h1 className="type-title mb-8 lg:mb-12"><Swell text="Gallery" /></h1>
+        <GalleryWall photos={photos} />
       </section>
-      <ClosingCTA />
     </>
   );
 }
