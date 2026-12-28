@@ -1,158 +1,187 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------ */
-/*  "Lagos Dusk" — design tokens                                       */
-/* ------------------------------------------------------------------ */
+/* Lumi Tunes. Colors are the brand sheet's five, used as full-bleed grounds. */
 @theme {
-  /* Core palette */
-  --color-ivory: #f3eee3;            /* champagne cream — page background */
-  --color-ivory-deep: #e7dcc9;       /* deeper champagne — panels / alt rows */
-  --color-espresso: #101210;         /* onyx near-black — dark sections */
-  --color-espresso-soft: #1a1d19;    /* lifted onyx — cards on dark */
-  --color-terracotta: #1f5244;       /* PRIMARY accent → deep emerald (buttons, eyebrows, focus) */
-  --color-terracotta-bright: #2a6655;/* hover — lighter emerald */
-  --color-burgundy: #7a2437;         /* form errors — kept red-wine so errors still read as errors */
-  --color-forest: #38463a;           /* jewel support — deep moss */
-  --color-brass: #c2a05a;            /* antique gold — the hero metallic, pops on onyx */
-  --color-brass-soft: #d8bd86;       /* soft gold — eyebrows / labels on dark */
-  --color-ink: #1c1a16;              /* body text — warm near-black */
-  --color-ink-soft: #5f574c;         /* muted text — captions, secondary copy */
+  --color-*: initial;
+  --color-black: #000000;
+  --color-ink: #2b161b;
+  --color-brown: #693922;
+  --color-amber: #eaa847;
+  --color-cream: #fefbea;
+  --color-grey: #e6e6e6;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-brygada), ui-serif, Georgia, serif;
 
-  /* Semantic aliases */
-  --color-background: var(--color-ivory);
-  --color-foreground: var(--color-ink);
-
-  /* Typography */
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-
-  /* Motion */
-  --ease-warm: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Layout */
-  --spacing-gutter: 1.5rem;
+  --ease-breath: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ------------------------------------------------------------------ */
-/*  Base                                                               */
-/* ------------------------------------------------------------------ */
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background: #000;
+    scrollbar-color: var(--color-amber) #000;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
   body {
-    background-color: var(--color-ivory);
-    color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "kern", "liga", "calt";
-    text-rendering: optimizeLegibility;
+    background: var(--color-black);
+    color: var(--color-cream);
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
-
   ::selection {
-    background-color: var(--color-terracotta);
-    color: var(--color-ivory);
+    background: var(--color-amber);
+    color: var(--color-ink);
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-
-  /* Visible, on-brand focus ring for keyboard users */
   :focus-visible {
-    outline: 2px solid var(--color-terracotta);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+  button,
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+  dialog {
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    color: inherit;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 }
 
-/* ------------------------------------------------------------------ */
-/*  Utilities                                                          */
-/* ------------------------------------------------------------------ */
-@layer utilities {
-  /* Small-caps editorial label */
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-terracotta);
+/* The banner's side-by-side layout: large screens, and phones held sideways. */
+@custom-variant wide {
+  @media (width >= 64rem), (orientation: landscape) and (width >= 35rem) {
+    @slot;
   }
+}
 
-  /* Fluid display size for hero-scale headings */
-  .text-display {
-    font-size: clamp(2.75rem, 8vw, 6.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
+/* ── Type ─────────────────────────────────────────────────────────────── */
+@utility page-x {
+  padding-inline: clamp(1.25rem, 3vw, 3rem);
+}
+@utility type-title {
+  font-size: clamp(2.75rem, 6.5vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+}
+@utility type-head {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+@utility type-prose {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.55vw, 1.6rem);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+@utility type-note {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+/* The inline lead: a Sora ExtraBold opening that runs into the serif. */
+.lead {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.94em;
+  letter-spacing: -0.03em;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-thickness 0.2s;
+}
+.link:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--btn-bg, var(--color-amber));
+  color: var(--btn-fg, var(--color-ink));
+  border-radius: 999px;
+  transition: letter-spacing 0.4s var(--ease-breath), opacity 0.2s;
+}
+.btn:hover {
+  letter-spacing: 0.015em;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ── Letters that swell under the mouse ───────────────────────────────── */
+.swell > span {
+  display: inline-block;
+  transition: font-weight 0.35s var(--ease-breath);
+}
+
+/* ── Logo letters ─────────────────────────────────────────────────────── */
+.key > g {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.45s var(--ease-breath);
+}
+.key:hover > g { transform: scale(1.03, 1.07); }
+.key:focus { outline: none; }
+.key:focus-visible path { stroke: var(--color-ink); stroke-width: 7; paint-order: stroke; }
+
+/* ── Scroll: photographs open as they enter. Pure CSS, no listeners. ──── */
+@supports (animation-timeline: view()) {
+  @keyframes open {
+    from { clip-path: inset(22% 9% 0 9%); }
+    to { clip-path: inset(0); }
   }
+  @keyframes peek { from { transform: translateY(75%); } }
+  .peek { animation: peek linear both; animation-timeline: view(); animation-range: entry 25% entry 95%; }
+  .open { animation: open linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+}
 
-  .text-title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 1.04;
-  }
+/* ── Records: the wavy disc slides out of the sleeve ──────────────────── */
+.disc {
+  transition: transform 0.9s var(--ease-breath);
+  transform: translateX(16%);
+}
+.record:hover .disc,
+.record[data-current="true"] .disc { transform: translateX(34%); }
+.disc svg { animation: spin 14s linear infinite paused; }
+.record[data-playing="true"] .disc svg { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
-  /* A hairline brass rule used as a quiet divider */
-  .rule-brass {
-    height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      color-mix(in srgb, var(--color-brass) 70%, transparent),
-      transparent
-    );
-  }
+/* ── Dialogs ──────────────────────────────────────────────────────────── */
+@keyframes fade { from { opacity: 0; } }
+dialog::backdrop { background: #000; }
 
-  /* Grain-free soft dusk overlay for imagery */
-  .overlay-dusk {
-    background: linear-gradient(
-      to top,
-      color-mix(in srgb, var(--color-espresso) 88%, transparent) 0%,
-      color-mix(in srgb, var(--color-espresso) 45%, transparent) 35%,
-      transparent 70%
-    );
-  }
+/* ── Page change ──────────────────────────────────────────────────────── */
+::view-transition-old(root) { animation: 0.18s ease both fade-out; }
+::view-transition-new(root) { animation: 0.4s var(--ease-breath) both fade; }
+@keyframes fade-out { to { opacity: 0; } }
 
-  /* Seamless horizontal ticker: two identical copies slide left as one. */
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee-scroll var(--marquee-duration, 40s) linear infinite;
-  }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
 
-  .marquee-pause:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes marquee-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      /* One full copy of the content = 50% of the doubled track. */
-      transform: translateX(-50%);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-      animation: none;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
   }
 }

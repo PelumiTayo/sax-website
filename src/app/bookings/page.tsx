@@ -1,95 +1,26 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { InquiryForm } from "@/components/forms/InquiryForm";
-import { site, socials } from "@/content/site";
+import Image from "next/image";
+import { BookingForm } from "@/components/BookingForm";
+import { Swell } from "@/components/Swell";
 
 export const metadata: Metadata = {
-  title: "Bookings",
-  description: `Book ${site.artistName} for weddings, events, live shows, collaborations and studio sessions. Send an inquiry and hear back personally.`,
+  title: "Booking",
+  description: "Book Lumi Tunes, saxophonist, for concerts, weddings, corporate events, parties and recording sessions.",
+  alternates: { canonical: "/bookings" },
 };
 
-export default function BookingsPage() {
-  const activeSocials = socials.filter((s) => s.href);
-
+export default function Bookings() {
   return (
-    <>
-      <PageHeader
-        eyebrow="Bookings & Inquiries"
-        title="Let's talk"
-        lead="Tell me about your event, show or session. There are no wrong answers, even a rough idea is a great place to start."
-      />
-
-      <section className="py-16 sm:py-24">
-        <Container width="wide">
-          <div className="grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-20">
-            <Reveal>
-              <InquiryForm />
-            </Reveal>
-
-            <aside className="lg:sticky lg:top-28 lg:self-start">
-              <Reveal delay={0.08}>
-                <div className="rounded-3xl bg-ivory-deep/50 p-8">
-                  <h2 className="font-display text-2xl text-ink">
-                    Prefer to just email?
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                    That works too. Reach me directly and I&apos;ll reply
-                    personally.
-                  </p>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="mt-4 inline-block border-b border-terracotta pb-0.5 text-terracotta transition-colors hover:border-burgundy hover:text-burgundy"
-                  >
-                    {site.email}
-                  </a>
-                  {site.phone && (
-                    <p className="mt-4 text-sm text-ink-soft">
-                      Or call/WhatsApp:{" "}
-                      <a href={`tel:${site.phone}`} className="text-ink underline">
-                        {site.phone}
-                      </a>
-                    </p>
-                  )}
-
-                  <div className="rule-brass my-7" />
-
-                  <p className="eyebrow mb-4">Follow along</p>
-                  {activeSocials.length > 0 ? (
-                    <ul className="space-y-2 text-sm">
-                      {activeSocials.map((s) => (
-                        <li key={s.label}>
-                          <a
-                            href={s.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-ink/80 transition-colors hover:text-terracotta"
-                          >
-                            {s.label}{" "}
-                            <span className="text-ink-soft">{s.handle}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-xs italic text-ink-soft">
-                      Social links coming soon.
-                    </p>
-                  )}
-
-                  <div className="rule-brass my-7" />
-
-                  <p className="text-xs leading-relaxed text-ink-soft">
-                    Based in {site.location}, available to travel. For dated
-                    events, reaching out 4+ weeks ahead helps me hold the date.
-                  </p>
-                </div>
-              </Reveal>
-            </aside>
-          </div>
-        </Container>
-      </section>
-    </>
+    <section className="page-x bg-brown pt-24 pb-12 lg:pt-28 lg:pb-16">
+      <h1 className="type-title"><Swell text="Booking" /></h1>
+      <div className="mt-8 grid gap-3 lg:grid-cols-12">
+        <div className="relative hidden overflow-hidden rounded-3xl lg:col-span-5 lg:block">
+          <Image src="/photos/afrorave-crowd.jpg" alt="Black and white photograph of Pelumi with a saxophone in the middle of a dancing crowd" fill preload sizes="75vw" className="object-cover object-[33%_50%]" />
+        </div>
+        <div className="relative rounded-2xl bg-cream p-5 sm:rounded-3xl sm:p-8 lg:col-span-7 lg:p-10">
+          <BookingForm />
+        </div>
+      </div>
+    </section>
   );
 }
